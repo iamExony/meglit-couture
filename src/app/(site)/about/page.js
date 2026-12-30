@@ -48,14 +48,14 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="relative">
-              <div className="overflow-hidden bg-brand-100">
+              <div className="overflow-hidden rounded-2xl bg-brand-100">
                 <img
                   src="/images/about-hero.png"
                   alt="Meglit Couture craftsmanship"
                   className="w-full"
                 />
               </div>
-              <div className="absolute -bottom-5 -left-5 bg-brand-950 text-white p-5 hidden md:block">
+              <div className="absolute -bottom-5 -left-5 bg-accent-600 text-white rounded-xl p-5 hidden md:block">
                 <p className="font-heading text-3xl font-bold">5+</p>
                 <p className="text-xs text-brand-300 tracking-wider uppercase">Years of Excellence</p>
               </div>
@@ -103,8 +103,8 @@ export default function AboutPage() {
                 ),
               },
             ].map((value, i) => (
-              <div key={i} className="bg-white p-8 text-center hover:shadow-md transition-shadow border border-brand-100" id={`value-${i}`}>
-                <div className="w-12 h-12 mx-auto bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
+              <div key={i} className="bg-white p-8 text-center hover:shadow-md transition-shadow border border-brand-100 rounded-xl" id={`value-${i}`}>
+                <div className="w-12 h-12 mx-auto bg-accent-50 text-accent-600 rounded-xl flex items-center justify-center mb-4">
                   {value.icon}
                 </div>
                 <h3 className="font-heading text-lg font-bold text-brand-950 mb-3">{value.title}</h3>

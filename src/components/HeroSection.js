@@ -60,15 +60,15 @@ export default function HeroSection() {
 
           {/* Image */}
           <div className="order-1 lg:order-2 relative animate-fade-in">
-            <div className="aspect-[3/4] lg:aspect-[4/5] overflow-hidden bg-brand-100">
+            <div className="aspect-[3/4] lg:aspect-[4/5] overflow-hidden rounded-2xl bg-brand-100 shadow-[0_30px_60px_-30px_rgba(17,20,26,0.35)]">
               <img
                 src="/images/hero-main.png"
                 alt="Meglit Couture - Elegant palazzo fashion"
                 className="w-full h-full object-cover"
               />
             </div>
-            {/* Decorative accent */}
-            <div className="hidden lg:block absolute -bottom-4 -left-4 w-24 h-24 border-2 border-accent-400" aria-hidden="true" />
+            {/* Decorative accent block (behind the image, bottom-left) */}
+            <div className="hidden lg:block absolute -z-10 -bottom-6 -left-6 w-40 h-40 rounded-2xl bg-accent-500/15" aria-hidden="true" />
           </div>
         </div>
       </div>

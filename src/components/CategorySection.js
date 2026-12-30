@@ -85,7 +85,7 @@ export default function CategorySection() {
                 className="group block card-lift"
                 id={`category-${cat.slug}`}
               >
-                <div className="relative aspect-[3/4] overflow-hidden bg-brand-100 mb-4">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-brand-100 mb-4">
                   <img
                     src={categoryImages[cat.slug] || cat.image || "/images/category-fabrics.png"}
                     alt={cat.name}

@@ -7,7 +7,7 @@ export default function PromoBanner() {
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Promo 1 */}
-          <Reveal className="relative overflow-hidden bg-brand-950 aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group">
+          <Reveal className="relative overflow-hidden rounded-2xl bg-brand-950 aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group">
             <img
               src="/images/promo-sale.png"
               alt="Palazzo Collection Sale"
@@ -23,14 +23,14 @@ export default function PromoBanner() {
               <p className="text-brand-300 text-sm mb-5 max-w-xs">
                 Our best-selling palazzo collection, now at exceptional prices.
               </p>
-              <Link href="/shop?category=palazzo" className="btn-accent self-start">
+              <Link href="/shop?category=palazzo" className="btn-primary self-start">
                 Shop Now
               </Link>
             </div>
           </Reveal>
 
           {/* Promo 2 */}
-          <Reveal delay={120} className="relative overflow-hidden bg-brand-950 aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group">
+          <Reveal delay={120} className="relative overflow-hidden rounded-2xl bg-brand-950 aspect-[16/9] lg:aspect-auto lg:min-h-[380px] group">
             <img
               src="/images/promo-new.png"
               alt="Premium Fabrics - New Stock"
@@ -46,7 +46,7 @@ export default function PromoBanner() {
               <p className="text-brand-300 text-sm mb-5 max-w-xs">
                 Explore our latest collection of premium branded fabrics.
               </p>
-              <Link href="/shop?category=Fabrics" className="btn-accent self-start">
+              <Link href="/shop?category=Fabrics" className="btn-primary self-start">
                 Explore
               </Link>
             </div>

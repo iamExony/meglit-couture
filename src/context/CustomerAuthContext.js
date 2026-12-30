@@ -27,11 +27,14 @@ export function CustomerAuthProvider({ children }) {
 
   useEffect(() => { refresh(); }, [refresh]);
 
-  // Initialise Google Identity Services once the script is loaded.
-  useEffect(() => {
-    if (!gisReady || initialised.current) return;
+  // Initialise Google Identity Services. This is idempotent and safe to call
+  // from anywhere — crucially, renderButton() calls it first, so the button
+  // can never be rendered before initialize() has run (a GIS requirement that
+  // otherwise races, because a consumer's effect fires before this provider's).
+  const ensureInitialised = useCallback(() => {
+    if (initialised.current) return true;
     const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-    if (!clientId || typeof window === "undefined" || !window.google?.accounts?.id) return;
+    if (!clientId || typeof window === "undefined" || !window.google?.accounts?.id) return false;
     initialised.current = true;
     window.google.accounts.id.initialize({
       client_id: clientId,
@@ -62,18 +65,24 @@ export function CustomerAuthProvider({ children }) {
       auto_select: false,
       cancel_on_tap_outside: true,
     });
-  }, [gisReady]);
+    return true;
+  }, []);
+
+  // Initialise as soon as the GIS script is ready.
+  useEffect(() => {
+    if (gisReady) ensureInitialised();
+  }, [gisReady, ensureInitialised]);
 
   const signIn = useCallback(() => {
-    if (typeof window === "undefined" || !window.google?.accounts?.id) {
+    if (!ensureInitialised()) {
       console.warn("[auth] Google Identity Services not ready yet");
       return;
     }
     window.google.accounts.id.prompt();
-  }, []);
+  }, [ensureInitialised]);
 
   const renderButton = useCallback((el, options = {}) => {
-    if (!el || typeof window === "undefined" || !window.google?.accounts?.id) return;
+    if (!el || !ensureInitialised()) return;
     window.google.accounts.id.renderButton(el, {
       type: "standard",
       theme: "outline",
@@ -83,7 +92,7 @@ export function CustomerAuthProvider({ children }) {
       width: 320,
       ...options,
     });
-  }, []);
+  }, [ensureInitialised]);
 
   const signOut = useCallback(async () => {
     try {

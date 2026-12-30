@@ -10,6 +10,7 @@
 
 import type * as activities from "../activities.js";
 import type * as analytics from "../analytics.js";
+import type * as announcements from "../announcements.js";
 import type * as carts from "../carts.js";
 import type * as categories from "../categories.js";
 import type * as contactMessages from "../contactMessages.js";
@@ -34,6 +35,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   activities: typeof activities;
   analytics: typeof analytics;
+  announcements: typeof announcements;
   carts: typeof carts;
   categories: typeof categories;
   contactMessages: typeof contactMessages;

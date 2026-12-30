@@ -13,6 +13,7 @@ export default function ProductCard({ product }) {
   const router = useRouter();
   const productKey = String(product._id || product.id || product.slug || "");
   const favorited = isFavorite(productKey);
+  const href = `/product/${product.slug || product._id || product.id}`;
 
   const handleFavorite = async (e) => {
     e.preventDefault();
@@ -24,10 +25,6 @@ export default function ProductCard({ product }) {
     await toggle(productKey);
   };
 
-  const discount = product.originalPrice
-    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-    : 0;
-
   const handleQuickAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -37,87 +34,109 @@ export default function ProductCard({ product }) {
     addItem(product, size, color);
   };
 
+  const discount = product.originalPrice
+    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    : 0;
+  const rating = Number(product.rating) || 0;
+  const reviews = Number(product.reviews) || 0;
+
   return (
-    <div className="group card-lift rounded-sm" id={`product-card-${product._id || product.id}`}>
-      <Link href={`/product/${product.slug || product._id || product.id}`} className="block">
-        {/* Image */}
-        <div className="relative aspect-[3/4] overflow-hidden bg-brand-100 mb-3">
+    <div
+      className="group relative flex flex-col bg-white border border-brand-100 rounded-xl overflow-hidden transition-shadow duration-300 hover:shadow-[0_16px_38px_-18px_rgba(17,20,26,0.28)]"
+      id={`product-card-${product._id || product.id}`}
+    >
+      {/* Media */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-brand-50">
+        <Link href={href} aria-label={product.name} className="block w-full h-full">
           {product.images?.[0] ? (
             <img
               src={product.images[0]}
               alt={product.name}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              className="w-full h-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-ink-300 text-xs uppercase tracking-wider">No image</div>
+            <div className="w-full h-full flex items-center justify-center text-ink-300 text-xs uppercase tracking-wider">
+              No image
+            </div>
           )}
+        </Link>
 
-          {/* Badges */}
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-            {product.badge && (
-              <span className="bg-brand-950 text-white text-[10px] uppercase tracking-wider px-2.5 py-1 font-medium">
-                {product.badge}
-              </span>
-            )}
-            {discount > 0 && (
-              <span className="bg-accent-600 text-white text-[10px] uppercase tracking-wider px-2.5 py-1 font-medium">
-                -{discount}%
-              </span>
-            )}
-          </div>
-
-          {/* Add to Cart - slides up on hover */}
-          <div className="absolute bottom-0 left-0 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <button
-              onClick={handleQuickAdd}
-              className="w-full bg-accent-600 text-white py-3 text-[11px] font-semibold uppercase tracking-wider hover:bg-accent-700 transition-colors duration-200 flex items-center justify-center gap-2"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-              </svg>
-              Add to Cart
-            </button>
-          </div>
-
-          {/* Wishlist */}
-          <button
-            onClick={handleFavorite}
-            className={`absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center transition-all duration-300 hover:bg-accent-50 ${favorited ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-            aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
-          >
-            <svg className={`w-4 h-4 ${favorited ? "text-accent-600" : "text-ink-500 hover:text-accent-600"}`} fill={favorited ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-          </button>
+        {/* Badges top-left */}
+        <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5">
+          {discount > 0 && (
+            <span className="bg-sale-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+              -{discount}%
+            </span>
+          )}
+          {product.badge && (
+            <span className="bg-brand-950/90 text-white text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md backdrop-blur-sm">
+              {product.badge}
+            </span>
+          )}
         </div>
 
-        {/* Info */}
-        <div className="px-1 pt-2 pb-3">
-          <p className="text-[10px] text-accent-600 uppercase tracking-[0.15em] font-medium mb-1">
-            {product.category || "Product"}
-          </p>
-          <h3 className="text-sm font-medium text-ink-800 group-hover:text-brand-950 transition-colors mb-1.5 line-clamp-1">
-            {product.name}
-          </h3>
-          <div className="flex items-center gap-1 mb-1.5">
+        {/* Wishlist — always visible (works on touch) */}
+        <button
+          onClick={handleFavorite}
+          className="absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-brand-100 transition-colors duration-200 hover:ring-accent-300"
+          aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={favorited}
+        >
+          <svg
+            className={`w-[17px] h-[17px] transition-colors ${favorited ? "text-sale-500" : "text-ink-400"}`}
+            fill={favorited ? "currentColor" : "none"}
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+
+        {/* Quick add — slides up on hover (pointer devices) */}
+        <div className="absolute inset-x-0 bottom-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0">
+          <button
+            onClick={handleQuickAdd}
+            className="w-full bg-accent-600 text-white py-2.5 text-[12px] font-semibold tracking-wide hover:bg-accent-700 transition-colors duration-200 flex items-center justify-center gap-2"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      {/* Info */}
+      <Link href={href} className="flex flex-col flex-1 p-3">
+        <h3 className="text-[13px] leading-snug text-ink-700 line-clamp-2 min-h-[2.4rem] group-hover:text-accent-600 transition-colors">
+          {product.name}
+        </h3>
+
+        {/* Rating */}
+        <div className="flex items-center gap-1.5 mt-2">
+          <div className="flex items-center gap-0.5">
             {[...Array(5)].map((_, i) => (
               <svg
                 key={i}
-                className={`w-3 h-3 ${i < Math.floor(product.rating) ? "text-accent-500" : "text-ink-200"}`}
+                className={`w-3 h-3 ${i < Math.round(rating) ? "text-accent-500" : "text-brand-200"}`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             ))}
-            <span className="text-[10px] text-ink-400 ml-0.5">({product.reviews})</span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-brand-950">{formatPrice(product.price)}</span>
-            {product.originalPrice && (
-              <span className="text-xs text-ink-400 line-through">{formatPrice(product.originalPrice)}</span>
-            )}
-          </div>
+          <span className="text-[11px] text-ink-400">
+            {reviews > 0 ? `(${reviews})` : "New"}
+          </span>
+        </div>
+
+        {/* Price */}
+        <div className="mt-2 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+          <span className="text-base font-extrabold text-brand-950">{formatPrice(product.price)}</span>
+          {product.originalPrice > product.price && (
+            <span className="text-xs text-ink-400 line-through">{formatPrice(product.originalPrice)}</span>
+          )}
         </div>
       </Link>
     </div>

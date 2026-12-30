@@ -1,43 +1,57 @@
 @import "tailwindcss";
 
+/* Meglit marketplace theme */
 @theme {
-  --color-brand-50: #f8f6f3;
-  --color-brand-100: #f0ece6;
-  --color-brand-200: #e0d9cc;
-  --color-brand-300: #c9bda8;
-  --color-brand-400: #b5a38a;
-  --color-brand-500: #9e8868;
-  --color-brand-600: #8a7455;
-  --color-brand-700: #725f47;
-  --color-brand-800: #5e4e3c;
-  --color-brand-900: #4a3d30;
-  --color-brand-950: #2c2319;
+  /* Neutral charcoal ramp — dark sections, headings, text, borders, light backgrounds */
+  --color-brand-50:  #f6f7f9;
+  --color-brand-100: #eceef2;
+  --color-brand-200: #dde1e8;
+  --color-brand-300: #c5cbd6;
+  --color-brand-400: #9aa2b2;
+  --color-brand-500: #6f788a;
+  --color-brand-600: #525b6b;
+  --color-brand-700: #3c4452;
+  --color-brand-800: #272c35;
+  --color-brand-900: #1a1e25;
+  --color-brand-950: #11141a;
 
-  --color-accent-50: #fdf8ee;
-  --color-accent-100: #f9ecd4;
-  --color-accent-200: #f2d5a5;
-  --color-accent-300: #eabd76;
-  --color-accent-400: #e4a64e;
-  --color-accent-500: #d4882b;
-  --color-accent-600: #bc6c20;
-  --color-accent-700: #9c511d;
-  --color-accent-800: #7f411e;
-  --color-accent-900: #68361c;
-  --color-accent-950: #3b1a0b;
+  /* Primary orange ramp — CTAs, highlights, brand energy */
+  --color-accent-50:  #fff5ed;
+  --color-accent-100: #ffe8d4;
+  --color-accent-200: #fdd0a9;
+  --color-accent-300: #fdb073;
+  --color-accent-400: #fb8a3b;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea620c;
+  --color-accent-700: #c24d0d;
+  --color-accent-800: #9a3e12;
+  --color-accent-900: #7c3512;
+  --color-accent-950: #431907;
 
-  --color-ink-50: #f6f6f6;
-  --color-ink-100: #e7e7e7;
-  --color-ink-200: #d1d1d1;
-  --color-ink-300: #b0b0b0;
-  --color-ink-400: #888888;
-  --color-ink-500: #6d6d6d;
-  --color-ink-600: #5d5d5d;
-  --color-ink-700: #4f4f4f;
-  --color-ink-800: #454545;
-  --color-ink-900: #3d3d3d;
-  --color-ink-950: #1a1a1a;
+  /* Neutral ink — body copy */
+  --color-ink-50:  #f7f7f8;
+  --color-ink-100: #ededf0;
+  --color-ink-200: #d9dade;
+  --color-ink-300: #b7b9c0;
+  --color-ink-400: #8b8e98;
+  --color-ink-500: #6a6d78;
+  --color-ink-600: #565862;
+  --color-ink-700: #44464e;
+  --color-ink-800: #303138;
+  --color-ink-900: #1f2026;
+  --color-ink-950: #121318;
 
-  --font-heading: "Playfair Display", serif;
+  /* Sale / discount accent */
+  --color-sale-50:  #fff1f3;
+  --color-sale-100: #ffe0e5;
+  --color-sale-500: #e11d48;
+  --color-sale-600: #c01440;
+  --color-sale-700: #a01038;
+
+  --color-success-500: #16a34a;
+  --color-success-600: #15803d;
+
+  --font-heading: "Poppins", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 
@@ -47,7 +61,7 @@
   }
   body {
     font-family: var(--font-body);
-    color: var(--color-ink-950);
+    color: var(--color-ink-900);
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -55,6 +69,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--color-brand-950);
+    letter-spacing: -0.015em;
   }
   ::selection {
     background: var(--color-accent-200);
@@ -63,39 +78,53 @@
 }
 
 @layer components {
+  /* Buttons — modern, rounded, marketplace-style */
   .btn-primary {
-    @apply bg-brand-950 text-white px-8 py-3.5 font-medium tracking-wider
-           hover:bg-brand-800 transition-colors duration-200 uppercase text-xs;
+    @apply inline-flex items-center justify-center gap-2 bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold text-sm
+           hover:bg-accent-700 transition-colors duration-200;
   }
   .btn-secondary {
-    @apply border border-brand-950 text-brand-950 px-8 py-3.5 font-medium tracking-wider
-           hover:bg-brand-950 hover:text-white transition-colors duration-200 uppercase text-xs;
+    @apply inline-flex items-center justify-center gap-2 bg-white border border-brand-200 text-brand-900 px-6 py-3 rounded-lg font-semibold text-sm
+           hover:border-brand-400 hover:bg-brand-50 transition-colors duration-200;
   }
   .btn-accent {
-    @apply bg-accent-600 text-white px-8 py-3.5 font-medium tracking-wider
-           hover:bg-accent-700 transition-colors duration-200 uppercase text-xs;
+    @apply inline-flex items-center justify-center gap-2 bg-brand-950 text-white px-6 py-3 rounded-lg font-semibold text-sm
+           hover:bg-brand-800 transition-colors duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-brand-900 px-4 py-2 rounded-lg font-semibold text-sm
+           hover:bg-brand-100 transition-colors duration-200;
   }
   .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 xl:px-16 py-16 md:py-24;
+    @apply px-4 sm:px-6 lg:px-8 xl:px-16 py-14 md:py-20;
   }
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
   .section-label {
-    @apply text-accent-600 text-xs font-semibold tracking-[0.25em] uppercase;
+    @apply text-accent-600 text-xs font-bold tracking-[0.18em] uppercase;
   }
   .section-title {
-    @apply font-heading text-3xl md:text-4xl font-bold text-brand-950 mt-3 mb-4;
+    @apply font-heading text-2xl md:text-3xl font-bold text-brand-950 mt-2 mb-3 tracking-tight;
   }
   .section-divider {
-    @apply w-12 h-[2px] bg-accent-500 mx-auto mt-3;
+    @apply w-12 h-[3px] bg-accent-500 rounded-full mx-auto mt-3;
+  }
+  /* Reusable surface card */
+  .card-surface {
+    @apply bg-white border border-brand-100 rounded-xl;
+  }
+  /* Form controls */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-brand-200 text-sm bg-white
+           focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 transition-colors;
   }
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-brand-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--color-brand-300); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-brand-500); }
 
 /* Animations */
@@ -135,6 +164,10 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
 .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
@@ -167,13 +200,17 @@
   transform: translateY(0);
 }
 
+/* Utility: hide scrollbar on horizontal scrollers */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Card lift hover — subtle. */
 .card-lift {
-  transition: transform 0.35s ease-out, box-shadow 0.35s ease-out;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px -22px rgba(44, 35, 25, 0.35);
+  box-shadow: 0 18px 40px -22px rgba(17, 20, 26, 0.3);
 }
 
 /* Underline-on-hover (for nav links + footer links). */
@@ -186,32 +223,28 @@
   position: absolute;
   left: 0;
   bottom: -2px;
-  height: 1px;
+  height: 2px;
   width: 100%;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s ease;
 }
 .link-underline:hover::after {
   transform: scaleX(1);
 }
 
-/* Button press feedback — apply to .btn-primary/.btn-secondary/.btn-accent. */
+/* Button press feedback. */
 .btn-primary, .btn-secondary, .btn-accent {
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.25s ease;
-}
-.btn-primary:hover, .btn-secondary:hover, .btn-accent:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px -14px rgba(44, 35, 25, 0.55);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
 }
 .btn-primary:active, .btn-secondary:active, .btn-accent:active {
-  transform: translateY(0);
+  transform: translateY(1px);
 }
 
 /* Skeleton shimmer (loading state). */
 .skeleton {
-  background: linear-gradient(90deg, #efe9e0 0%, #f7f3ec 50%, #efe9e0 100%);
+  background: linear-gradient(90deg, #eef0f3 0%, #f7f8fa 50%, #eef0f3 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -229,5 +262,5 @@
     animation: none !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .card-lift:hover, .btn-primary:hover, .btn-secondary:hover, .btn-accent:hover { transform: none !important; }
+  .card-lift:hover { transform: none !important; }
 }
