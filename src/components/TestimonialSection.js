@@ -112,7 +112,7 @@ export default function TestimonialSection() {
             {slide.map((t, i) => (
               <div
                 key={`${current}-${i}`}
-                className="bg-white/[0.06] border border-white/[0.08] p-8 transition-all duration-300 hover:bg-white/[0.09] hover:border-accent-400/40 hover:-translate-y-1"
+                className="bg-white/[0.06] border border-white/[0.08] rounded-xl p-8 transition-all duration-300 hover:bg-white/[0.09] hover:border-accent-400/40 hover:-translate-y-1"
                 id={`testimonial-${current * perSlide + i}`}
               >
                 {/* Stars */}

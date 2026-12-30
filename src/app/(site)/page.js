@@ -62,7 +62,7 @@ export default function Home() {
               },
             ].map((item, i) => (
               <div key={i} className="text-center group" id={`promise-${i}`}>
-                <div className="w-14 h-14 mx-auto bg-brand-50 text-brand-700 flex items-center justify-center mb-4 group-hover:bg-brand-950 group-hover:text-white transition-colors duration-200">
+                <div className="w-14 h-14 mx-auto bg-accent-50 text-accent-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent-600 group-hover:text-white transition-colors duration-200">
                   {item.icon}
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-brand-950 mb-2">

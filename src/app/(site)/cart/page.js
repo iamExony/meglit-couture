@@ -47,7 +47,7 @@ export default function CartPage() {
               </div>
 
               {items.map((item, index) => (
-                <div key={`${item.id}-${item.selectedSize}-${item.selectedColor}`} className="bg-white border border-brand-100 p-4 md:p-6">
+                <div key={`${item.id}-${item.selectedSize}-${item.selectedColor}`} className="bg-white border border-brand-100 rounded-xl p-4 md:p-6">
                   <div className="grid grid-cols-12 gap-4 items-center">
                     {/* Product Info */}
                     <div className="col-span-12 md:col-span-6 flex gap-4">
@@ -119,7 +119,7 @@ export default function CartPage() {
 
             {/* Order Summary */}
             <div>
-              <div className="bg-white border border-brand-100 p-6 sticky top-24" id="order-summary">
+              <div className="bg-white border border-brand-100 rounded-xl p-6 sticky top-24" id="order-summary">
                 <h2 className="font-heading text-lg font-bold text-brand-950 mb-6">Order Summary</h2>
 
                 <div className="space-y-3 mb-6">

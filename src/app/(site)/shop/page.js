@@ -2,6 +2,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
@@ -11,6 +12,7 @@ function ShopContent() {
   const categoryParam = searchParams.get("category");
   const subParam = searchParams.get("sub");
   const filterParam = searchParams.get("filter");
+  const searchQuery = (searchParams.get("q") || "").trim();
 
   const [selectedCategory, setSelectedCategory] = useState(categoryParam || "all");
   const [sortBy, setSortBy] = useState("featured");
@@ -59,6 +61,18 @@ function ShopContent() {
       result = result.filter((p) => p.newArrival);
     }
 
+    // Text search (navbar) — match across name, category, subcategory, description, badge
+    if (searchQuery) {
+      const terms = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      result = result.filter((p) => {
+        const haystack = [p.name, p.category, p.subcategory, p.description, p.badge]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return terms.every((t) => haystack.includes(t));
+      });
+    }
+
     // Price range filter
     if (priceRange === "under-20k") result = result.filter((p) => p.price < 20000);
     else if (priceRange === "20k-35k") result = result.filter((p) => p.price >= 20000 && p.price <= 35000);
@@ -72,20 +86,28 @@ function ShopContent() {
     else if (sortBy === "newest") result.sort((a, b) => (b.newArrival ? 1 : 0) - (a.newArrival ? 1 : 0));
 
     return result;
-  }, [products, categories, selectedCategory, sortBy, priceRange, filterParam]);
+  }, [products, categories, selectedCategory, sortBy, priceRange, filterParam, subParam, searchQuery]);
 
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-950 py-16 md:py-20" id="shop-hero">
+      <section className="bg-brand-950 py-14 md:py-16" id="shop-hero">
         <div className="container-custom text-center">
           <span className="text-accent-400 text-xs font-semibold tracking-[0.25em] uppercase">
-            Shop
+            {searchQuery ? "Search" : "Shop"}
           </span>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mt-3 mb-3">
-            Our Collection
+          <h1 className="font-heading text-3xl md:text-4xl font-bold text-white mt-3 mb-3">
+            {searchQuery ? (
+              <>Results for <span className="text-accent-400">&ldquo;{searchQuery}&rdquo;</span></>
+            ) : (
+              "Our Collection"
+            )}
           </h1>
-          <p className="text-brand-300 text-sm">Discover your perfect style</p>
+          <p className="text-brand-300 text-sm">
+            {searchQuery
+              ? `${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : "items"} found`
+              : "Discover your perfect style"}
+          </p>
         </div>
       </section>
 
@@ -122,35 +144,40 @@ function ShopContent() {
               </div>
             </div>
 
-            {/* Category tabs — horizontal scroll on mobile, wrap on desktop */}
-            <div className="overflow-x-auto -mx-4 sm:mx-0" style={{ scrollbarWidth: "none" }}>
-              <div className="flex items-center gap-2 px-4 sm:px-0 sm:flex-wrap pb-1 sm:pb-0 w-max sm:w-auto">
-                <button
-                  onClick={() => setSelectedCategory("all")}
-                  className={`whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.12em] font-medium transition-colors flex-shrink-0 ${
-                    selectedCategory === "all"
-                      ? "bg-brand-950 text-white"
-                      : "bg-white text-ink-600 hover:text-brand-950 border border-brand-200"
-                  }`}
-                  id="filter-all"
-                >
-                  All
-                </button>
-                {categories.map((cat) => (
+            {/* Category tabs — single tidy horizontal scroll row (mobile/tablet only;
+                desktop uses the sidebar category list below) */}
+            <div className="md:hidden relative -mx-4">
+              <div className="overflow-x-auto px-4" style={{ scrollbarWidth: "none" }}>
+                <div className="flex items-center gap-2 w-max pb-1">
                   <button
-                    key={cat._id || cat.slug}
-                    onClick={() => setSelectedCategory(cat.name)}
+                    onClick={() => setSelectedCategory("all")}
                     className={`whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.12em] font-medium transition-colors flex-shrink-0 ${
-                      selectedCategory.toLowerCase() === cat.name.toLowerCase()
+                      selectedCategory === "all"
                         ? "bg-brand-950 text-white"
                         : "bg-white text-ink-600 hover:text-brand-950 border border-brand-200"
                     }`}
-                    id={`filter-${cat.slug}`}
+                    id="filter-all"
                   >
-                    {cat.name}
+                    All
                   </button>
-                ))}
+                  {categories.map((cat) => (
+                    <button
+                      key={cat._id || cat.slug}
+                      onClick={() => setSelectedCategory(cat.name)}
+                      className={`whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.12em] font-medium transition-colors flex-shrink-0 ${
+                        selectedCategory.toLowerCase() === cat.name.toLowerCase()
+                          ? "bg-brand-950 text-white"
+                          : "bg-white text-ink-600 hover:text-brand-950 border border-brand-200"
+                      }`}
+                      id={`filter-${cat.slug}`}
+                    >
+                      {cat.name}
+                    </button>
+                  ))}
+                </div>
               </div>
+              {/* right-edge fade hint that the row scrolls */}
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-brand-50 to-transparent" />
             </div>
           </div>
 
@@ -220,8 +247,38 @@ function ShopContent() {
           <div className="flex gap-8">
             {/* Sidebar Filters - Desktop only */}
             <div className="hidden md:block w-52 flex-shrink-0">
-              <div className="bg-white p-6 border border-brand-100 sticky top-24">
+              <div className="bg-white p-6 border border-brand-100 rounded-xl sticky top-24">
                 <h3 className="font-heading text-base font-semibold text-brand-950 mb-5">Filters</h3>
+
+                {/* Category */}
+                <div className="mb-6">
+                  <h4 className="text-[11px] font-semibold text-ink-700 mb-3 uppercase tracking-[0.12em]">Category</h4>
+                  <div className="max-h-[340px] overflow-y-auto -mr-2 pr-1" style={{ scrollbarWidth: "thin" }}>
+                    <button
+                      onClick={() => setSelectedCategory("all")}
+                      className={`block w-full text-left pl-3 pr-2 py-1.5 text-xs border-l-2 transition-colors ${
+                        selectedCategory === "all"
+                          ? "border-accent-500 bg-brand-50 text-brand-950 font-semibold"
+                          : "border-transparent text-ink-600 hover:text-brand-950 hover:bg-brand-50"
+                      }`}
+                    >
+                      All Products
+                    </button>
+                    {categories.map((cat) => (
+                      <button
+                        key={cat._id || cat.slug}
+                        onClick={() => setSelectedCategory(cat.name)}
+                        className={`block w-full text-left pl-3 pr-2 py-1.5 text-xs border-l-2 transition-colors ${
+                          selectedCategory.toLowerCase() === cat.name.toLowerCase()
+                            ? "border-accent-500 bg-brand-50 text-brand-950 font-semibold"
+                            : "border-transparent text-ink-600 hover:text-brand-950 hover:bg-brand-50"
+                        }`}
+                      >
+                        {cat.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Price Range */}
                 <div className="mb-6">
@@ -274,8 +331,13 @@ function ShopContent() {
                   <svg className="w-14 h-14 mx-auto text-ink-200 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
-                  <h3 className="font-heading text-xl text-ink-600 mb-2">No products found</h3>
-                  <p className="text-ink-400 text-sm">Try adjusting your filters</p>
+                  <h3 className="font-heading text-xl text-ink-600 mb-2">
+                    {searchQuery ? `No results for "${searchQuery}"` : "No products found"}
+                  </h3>
+                  <p className="text-ink-400 text-sm mb-6">
+                    {searchQuery ? "Try a different search term or browse all products." : "Try adjusting your filters."}
+                  </p>
+                  <Link href="/shop" className="btn-secondary">Browse all products</Link>
                 </div>
               )}
             </div>

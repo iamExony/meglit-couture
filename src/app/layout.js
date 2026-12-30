@@ -1,12 +1,13 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Poppins, Inter } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
 import NavigationProgress from "@/components/NavigationProgress";
 
-const playfair = Playfair_Display({
+const poppins = Poppins({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -24,7 +25,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <Suspense fallback={null}>
           <NavigationProgress />

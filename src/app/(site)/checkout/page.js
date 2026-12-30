@@ -183,7 +183,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const inputClass = "w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors";
+  const inputClass = "w-full px-4 py-3 rounded-lg border border-brand-200 text-sm bg-white focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 transition-colors";
   const labelClass = "block text-xs font-medium text-ink-700 mb-1.5";
 
   return (
@@ -212,7 +212,7 @@ export default function CheckoutPage() {
               {/* Form */}
               <div className="lg:col-span-2 space-y-6">
                 {/* Contact Info */}
-                <div className="bg-white border border-brand-100 p-6" id="contact-info">
+                <div className="bg-white border border-brand-100 rounded-xl p-6" id="contact-info">
                   <h2 className="font-heading text-lg font-bold text-brand-950 mb-6">Contact Information</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -235,7 +235,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Shipping Address */}
-                <div className="bg-white border border-brand-100 p-6" id="shipping-address">
+                <div className="bg-white border border-brand-100 rounded-xl p-6" id="shipping-address">
                   <h2 className="font-heading text-lg font-bold text-brand-950 mb-6">Shipping Address</h2>
                   <div className="space-y-4">
                     <div>
@@ -267,7 +267,7 @@ export default function CheckoutPage() {
 
               {/* Order Summary */}
               <div>
-                <div className="bg-white border border-brand-100 p-6 sticky top-24" id="checkout-summary">
+                <div className="bg-white border border-brand-100 rounded-xl p-6 sticky top-24" id="checkout-summary">
                   <h2 className="font-heading text-lg font-bold text-brand-950 mb-6">Order Summary</h2>
 
                   <div className="space-y-4 mb-6 max-h-64 overflow-y-auto">

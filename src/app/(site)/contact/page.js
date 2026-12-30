@@ -66,7 +66,7 @@ export default function ContactPage() {
                 },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4" id={`contact-info-${i}`}>
-                  <div className="w-10 h-10 bg-brand-100 text-brand-700 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 bg-accent-50 text-accent-600 rounded-xl flex items-center justify-center flex-shrink-0">
                     {item.icon}
                   </div>
                   <div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                 <h3 className="font-medium text-ink-800 text-sm mb-3">Follow Us</h3>
                 <div className="flex gap-2">
                   {["Instagram", "Facebook", "Twitter", "TikTok"].map((s) => (
-                    <a key={s} href="#" className="px-3 py-2 bg-brand-100 text-brand-700 text-xs font-medium hover:bg-brand-950 hover:text-white transition-colors">
+                    <a key={s} href="#" className="px-3 py-2 rounded-lg bg-brand-100 text-brand-700 text-xs font-medium hover:bg-accent-600 hover:text-white transition-colors">
                       {s}
                     </a>
                   ))}
@@ -93,7 +93,7 @@ export default function ContactPage() {
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
-              <div className="bg-white border border-brand-100 p-6 md:p-8" id="contact-form">
+              <div className="bg-white border border-brand-100 rounded-xl p-6 md:p-8" id="contact-form">
                 <h2 className="font-heading text-xl font-bold text-brand-950 mb-6">Send Us a Message</h2>
                 <ContactForm />
               </div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
           {/* Map */}
           <div className="mt-12" id="contact-map">
             <h2 className="font-heading text-xl font-bold text-brand-950 mb-4">Find Us</h2>
-            <div className="bg-white border border-brand-100 overflow-hidden">
+            <div className="bg-white border border-brand-100 rounded-xl overflow-hidden">
               <iframe
                 title="Meglit Couture location"
                 src="https://www.google.com/maps?q=No.%2010%20Lawrence%20Ejeku%20Street%2C%20Rumuodomaya%2C%20Port%20Harcourt&output=embed"

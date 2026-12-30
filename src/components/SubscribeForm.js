@@ -54,7 +54,7 @@ export default function SubscribeForm({ variant = "footer", source = "footer" })
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email address"
-            className="flex-1 px-5 py-3.5 border border-brand-200 bg-white text-sm focus:outline-none focus:border-brand-950 transition-colors placeholder:text-ink-300"
+            className="flex-1 px-5 py-3.5 rounded-lg border border-brand-200 bg-white text-sm focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 transition-colors placeholder:text-ink-300"
           />
           <button type="submit" disabled={submitting} className="btn-primary whitespace-nowrap disabled:opacity-60">
             {submitting ? "…" : "Subscribe"}
@@ -79,9 +79,9 @@ export default function SubscribeForm({ variant = "footer", source = "footer" })
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email address"
-          className="w-full px-4 py-3 bg-white/[0.06] border border-brand-700 text-white placeholder:text-brand-500 text-sm focus:outline-none focus:border-accent-400 transition-colors"
+          className="w-full px-4 py-3 rounded-lg bg-white/[0.06] border border-brand-700 text-white placeholder:text-brand-500 text-sm focus:outline-none focus:border-accent-400 transition-colors"
         />
-        <button type="submit" disabled={submitting} className="btn-accent w-full disabled:opacity-60">
+        <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">
           {submitting ? "Subscribing…" : "Subscribe"}
         </button>
       </form>

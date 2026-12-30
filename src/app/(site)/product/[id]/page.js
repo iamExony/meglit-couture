@@ -99,7 +99,7 @@ export default function ProductDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images */}
             <div className="space-y-3">
-              <div className="aspect-[3/4] bg-brand-100 overflow-hidden">
+              <div className="aspect-[3/4] bg-brand-100 overflow-hidden rounded-2xl">
                 <img
                   src={product.images[selectedImage]}
                   alt={product.name}
@@ -111,8 +111,8 @@ export default function ProductDetailPage() {
                   <button
                     key={i}
                     onClick={() => setSelectedImage(i)}
-                    className={`aspect-square bg-brand-100 overflow-hidden border-2 transition-colors ${
-                      selectedImage === i ? "border-brand-950" : "border-transparent"
+                    className={`aspect-square bg-brand-100 overflow-hidden rounded-lg border-2 transition-colors ${
+                      selectedImage === i ? "border-accent-500" : "border-brand-100"
                     }`}
                     id={`product-thumb-${i}`}
                   >
@@ -182,32 +182,34 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              {/* Size Select */}
-              <div className="mb-6">
-                <h3 className="text-[11px] font-semibold text-ink-700 mb-3 uppercase tracking-[0.12em]">
-                  Size
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => setSelectedSize(size)}
-                      className={`px-4 py-2.5 text-xs border transition-colors min-w-[56px] ${
-                        selectedSize === size
-                          ? "border-brand-950 bg-brand-950 text-white"
-                          : "border-brand-200 text-ink-700 hover:border-brand-950"
-                      }`}
-                      id={`size-${size}`}
-                    >
-                      {size}
-                    </button>
-                  ))}
+              {/* Size Select — only render when the product actually has sizes */}
+              {hasSizes && (
+                <div className="mb-6">
+                  <h3 className="text-[11px] font-semibold text-ink-700 mb-3 uppercase tracking-[0.12em]">
+                    Size
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {product.sizes.map((size) => (
+                      <button
+                        key={size}
+                        onClick={() => setSelectedSize(size)}
+                        className={`px-4 py-2.5 text-xs font-medium rounded-lg border transition-colors min-w-[56px] ${
+                          selectedSize === size
+                            ? "border-brand-950 bg-brand-950 text-white"
+                            : "border-brand-200 text-ink-700 hover:border-brand-950"
+                        }`}
+                        id={`size-${size}`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                  <SizeMeasurementsDisplay
+                    size={selectedSize}
+                    measurements={product.sizeMeasurements}
+                  />
                 </div>
-                <SizeMeasurementsDisplay
-                  size={selectedSize}
-                  measurements={product.sizeMeasurements}
-                />
-              </div>
+              )}
 
               {/* Color Select */}
               {hasColors && (
@@ -224,7 +226,7 @@ export default function ProductDetailPage() {
                         <button
                           key={c.name}
                           onClick={() => setSelectedColor(c.name)}
-                          className={`flex items-center gap-2 px-3 py-2 text-xs border transition-colors ${
+                          className={`flex items-center gap-2 px-3 py-2 text-xs rounded-lg border transition-colors ${
                             isActive
                               ? "border-brand-950 bg-brand-50 text-brand-950"
                               : "border-brand-200 text-ink-700 hover:border-brand-950"
@@ -247,7 +249,7 @@ export default function ProductDetailPage() {
 
               {/* Quantity & Add to Cart */}
               <div className="flex items-center gap-4 mb-2">
-                <div className="flex items-center border border-brand-200">
+                <div className="flex items-center border border-brand-200 rounded-lg overflow-hidden">
                   <button
                     onClick={() => setQuantity(Math.max(1, cappedQty - 1))}
                     disabled={isOutOfStock || cappedQty <= 1}
@@ -288,7 +290,7 @@ export default function ProductDetailPage() {
               {/* Virtual Try-On */}
               <button
                 onClick={() => setShowTryOn(true)}
-                className="w-full border border-accent-500 text-accent-600 text-sm font-semibold uppercase tracking-wider py-4 mb-3 flex items-center justify-center gap-2 hover:bg-accent-50 transition-colors"
+                className="w-full border border-accent-500 text-accent-600 text-sm font-semibold rounded-lg py-3.5 mb-3 flex items-center justify-center gap-2 hover:bg-accent-50 transition-colors"
                 id="try-on-btn"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -384,16 +386,20 @@ export default function ProductDetailPage() {
             )}
 
             {activeTab === "details" && (
-              <ul className="max-w-md space-y-3">
-                {product.details.map((detail, i) => (
-                  <li key={i} className="flex items-center gap-3 text-ink-600 text-sm">
-                    <svg className="w-4 h-4 text-accent-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    {detail}
-                  </li>
-                ))}
-              </ul>
+              (product.details || []).length > 0 ? (
+                <ul className="max-w-md space-y-3">
+                  {product.details.map((detail, i) => (
+                    <li key={i} className="flex items-center gap-3 text-ink-600 text-sm">
+                      <svg className="w-4 h-4 text-accent-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-ink-400 text-sm">No additional details provided for this product.</p>
+              )
             )}
 
             {activeTab === "reviews" && (

@@ -46,7 +46,7 @@ export default function ContactForm() {
             required
             value={form.name}
             onChange={onChange}
-            className="w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors"
+            className="input-field"
             placeholder="Your name"
           />
         </div>
@@ -58,7 +58,7 @@ export default function ContactForm() {
             required
             value={form.email}
             onChange={onChange}
-            className="w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors"
+            className="input-field"
             placeholder="you@example.com"
           />
         </div>
@@ -69,7 +69,7 @@ export default function ContactForm() {
           name="subject"
           value={form.subject}
           onChange={onChange}
-          className="w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors"
+          className="input-field"
         >
           {SUBJECTS.map((s) => <option key={s}>{s}</option>)}
         </select>
@@ -81,7 +81,7 @@ export default function ContactForm() {
           type="tel"
           value={form.phone}
           onChange={onChange}
-          className="w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors"
+          className="input-field"
           placeholder="+234 800 000 0000"
         />
       </div>
@@ -93,7 +93,7 @@ export default function ContactForm() {
           rows={5}
           value={form.message}
           onChange={onChange}
-          className="w-full px-4 py-3 border border-brand-200 text-sm focus:outline-none focus:border-brand-950 transition-colors resize-none"
+          className="input-field resize-none"
           placeholder="Tell us how we can help..."
         />
       </div>
