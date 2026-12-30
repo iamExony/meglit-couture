@@ -34,7 +34,7 @@ export async function POST(request) {
         metadata,
         callback_url:
           process.env.PAYSTACK_CALLBACK_URL ||
-          `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/order-confirmation`,
+          `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/payment-status`,
       }),
     });
 

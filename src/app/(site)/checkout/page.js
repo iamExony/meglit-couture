@@ -140,20 +140,12 @@ export default function CheckoutPage() {
         ],
       },
       callback: function (response) {
-        // 3) Server-side verify, then redirect. This is the source of truth
-        // (the webhook is a backup if the user closes the tab before verify resolves).
-        (async () => {
-          try {
-            await fetch(`/api/paystack/verify?reference=${encodeURIComponent(response.reference)}`, {
-              method: "GET",
-              cache: "no-store",
-            });
-          } catch {
-            // Webhook will catch up regardless.
-          }
-          clearCart();
-          router.push(`/order-confirmation?ref=${response.reference}`);
-        })();
+        // 3) Clear the cart and hand off to the payment status screen, which
+        // server-side verifies the transaction (the source of truth), shows a
+        // success/failed screen, then redirects to the order confirmation page.
+        // The webhook is a backup if the user closes the tab before verify runs.
+        clearCart();
+        router.push(`/payment-status?ref=${response.reference}`);
       },
       onClose: function () {
         setLoading(false);
